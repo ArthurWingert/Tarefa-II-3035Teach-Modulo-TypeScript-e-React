@@ -1,24 +1,48 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import Films from "./Films";
+import "./App.css";
 
 function App() {
+  const [search, setSearch] = useState("");
+
+  const filteredFilms = Films.filter(
+    (Films) =>
+      Films.name.toLowerCase().includes(search.toLowerCase()) ||
+      Films.gender.toLowerCase().includes(search.toLowerCase())
+  );
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="container">
+      <h1>NightCine</h1>
+
+      <input
+        type="text"
+        placeholder="Pesquisar filme..."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+      />
+
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>Nome</th>
+            <th>Gênero</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {filteredFilms.map((film) => (
+            <tr key={film.id}>
+              <td>
+                <img src={film.image} alt={film.name} />
+              </td>
+              <td>{film.name}</td>
+              <td>{film.gender}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
