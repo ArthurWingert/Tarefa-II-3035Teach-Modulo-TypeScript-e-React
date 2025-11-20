@@ -4,12 +4,31 @@ import "./App.css";
 
 function App() {
   const [search, setSearch] = useState("");
+  const [checkedFilms, setCheckedFilms] = useState<{ [key: number]: boolean }>(
+    {}
+  );
+
+  interface Film {
+    id: number;
+    name: string;
+    gender: string;
+    image: string;
+  }
 
   const filteredFilms = Films.filter(
-    (Films) =>
-      Films.name.toLowerCase().includes(search.toLowerCase()) ||
-      Films.gender.toLowerCase().includes(search.toLowerCase())
+    (film: Film) =>
+      film.name.toLowerCase().includes(search.toLowerCase()) ||
+      film.gender.toLowerCase().includes(search.toLowerCase())
   );
+
+  function handleCheck(film: Film) {
+    setCheckedFilms((prev) => ({
+      ...prev,
+      [film.id]: !prev[film.id],
+    }));
+
+    alert(`Você selecionou: ${film.name}`);
+  }
 
   return (
     <div className="container">
@@ -26,6 +45,7 @@ function App() {
         <thead>
           <tr>
             <th></th>
+            <th>Selecionar</th>
             <th>Nome</th>
             <th>Gênero</th>
           </tr>
@@ -37,6 +57,15 @@ function App() {
               <td>
                 <img src={film.image} alt={film.name} />
               </td>
+
+              <td>
+                <input
+                  type="checkbox"
+                  checked={!!checkedFilms[film.id]}
+                  onChange={() => handleCheck(film)}
+                />
+              </td>
+
               <td>{film.name}</td>
               <td>{film.gender}</td>
             </tr>
